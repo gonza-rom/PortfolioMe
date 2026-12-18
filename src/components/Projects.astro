@@ -14,13 +14,24 @@ const filters = [
   { key: 'mysql', label: 'MySQL' },
   { key: 'mongodb', label: 'MongoDB' },
   { key: 'supabase', label: 'Supabase' },
+  { key: 'prisma', label: 'Prisma' },
+  { key: 'dotnet', label: '.NET' },
   { key: 'firebase', label: 'Firebase' },
   { key: 'sass', label: 'SASS' },
 ];
 
+// Cantidad de proyectos visibles antes de "Ver más"
+const INITIAL_VISIBLE = 12;
+
+const statusClass: Record<string, string> = {
+  'Completado': 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+  'En desarrollo': 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+  'Propuesta': 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+};
+
 const projectsJson = JSON.stringify(
-  projects.map(({ title, shortDesc, fullDesc, image, tags, filterTags, status, github, githubFE, githubBE, demo }) => ({
-    title, shortDesc, fullDesc, image, tags, filterTags, status, github, githubFE, githubBE, demo,
+  projects.map(({ title, fullDesc, image, tags, award, github, githubFE, githubBE, demo }) => ({
+    title, fullDesc, image, tags, award, github, githubFE, githubBE, demo,
   }))
 );
 ---
@@ -45,7 +56,7 @@ const projectsJson = JSON.stringify(
     </div>
 
     <!-- Project grid -->
-    <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+    <div id="projects-grid" data-initial={String(INITIAL_VISIBLE)} class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
       {projects.map((project, i) => (
         <div
           class="project-card reveal group flex flex-col rounded-2xl overflow-hidden
@@ -58,18 +69,29 @@ const projectsJson = JSON.stringify(
         >
           <!-- Image -->
           <div class="relative overflow-hidden aspect-video bg-gray-100 dark:bg-gray-800">
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              onerror="this.style.display='none';this.parentElement.querySelector('.img-fallback').style.display='flex'"
-            />
-            <!-- Fallback shown when image is missing -->
-            <div class="img-fallback hidden w-full h-full absolute inset-0 items-center justify-center
-                        bg-gradient-to-br from-accent/20 to-accent/5">
-              <i class="iconoir-code-brackets-square text-4xl text-accent/40"></i>
+            {project.image && (
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="540"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                onerror="this.style.display='none';this.parentElement.querySelector('.img-fallback').style.display='flex'"
+              />
+            )}
+            <!-- Placeholder: proyecto sin captura o imagen rota -->
+            <div class={`img-fallback ${project.image ? 'hidden' : 'flex'} w-full h-full absolute inset-0 flex-col items-center justify-center gap-2 p-4 text-center
+                        bg-gradient-to-br from-accent/25 via-accent/10 to-transparent`}>
+              <i class="iconoir-code-brackets-square text-4xl text-accent/60"></i>
+              <span class="text-sm font-semibold text-gray-700 dark:text-gray-200">{project.title}</span>
             </div>
+            {project.award && (
+              <span class="absolute top-2 left-2 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1 rounded-full bg-amber-400 text-gray-900 shadow">
+                <i class="iconoir-trophy text-xs"></i> {project.award}
+              </span>
+            )}
             <!-- Tags overlay -->
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent
                         opacity-0 group-hover:opacity-100 transition-opacity duration-300
@@ -86,7 +108,7 @@ const projectsJson = JSON.stringify(
           <div class="flex flex-col flex-1 p-4">
             <div class="flex items-start justify-between gap-2 mb-2">
               <h4 class="font-bold text-gray-800 dark:text-white text-sm leading-snug">{project.title}</h4>
-              <span class="flex-shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+              <span class={`flex-shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full ${statusClass[project.status]}`}>
                 {project.status}
               </span>
             </div>
@@ -136,6 +158,15 @@ const projectsJson = JSON.stringify(
       ))}
     </div>
 
+    <!-- Show more -->
+    <div class="text-center mt-10">
+      <button id="show-more-btn"
+        class="hidden px-6 py-2.5 rounded-xl border border-accent text-accent font-semibold
+               hover:bg-accent hover:text-white transition-all duration-300">
+        Ver más proyectos
+      </button>
+    </div>
+
     <!-- No results message -->
     <p id="no-results" class="hidden text-center text-gray-500 dark:text-gray-400 mt-8">
       No hay proyectos para este filtro.
@@ -154,7 +185,8 @@ const projectsJson = JSON.stringify(
       aria-label="Cerrar">
       <i class="iconoir-cancel text-lg"></i>
     </button>
-    <img id="proj-modal-img" src="" alt="" class="w-full rounded-xl mb-4 object-cover max-h-48" />
+    <img id="proj-modal-img" src="" alt="" class="w-full rounded-xl mb-4 object-cover object-top max-h-48" />
+    <p id="proj-modal-award" class="hidden mb-3 inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-400 text-gray-900"></p>
     <h3 id="proj-modal-title" class="text-xl font-bold text-gray-800 dark:text-white mb-2 pr-8"></h3>
     <p id="proj-modal-desc" class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4"></p>
     <div id="proj-modal-tags" class="flex flex-wrap gap-2 mb-4"></div>
@@ -185,8 +217,8 @@ const projectsJson = JSON.stringify(
 <script>
   // ─── Data ─────────────────────────────────────────────────
   interface ProjectData {
-    title: string; shortDesc: string; fullDesc: string; image: string;
-    tags: string[]; filterTags: string[]; status: string;
+    title: string; fullDesc: string; image?: string; award?: string;
+    tags: string[];
     github?: string; githubFE?: string; githubBE?: string; demo?: string;
   }
   const projects: ProjectData[] = JSON.parse(
@@ -197,23 +229,37 @@ const projectsJson = JSON.stringify(
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
   const projectCards = document.querySelectorAll<HTMLElement>('.project-card');
   const noResults = document.getElementById('no-results')!;
+  const showMoreBtn = document.getElementById('show-more-btn') as HTMLButtonElement;
+  const initialVisible = Number(document.getElementById('projects-grid')?.dataset.initial ?? 12);
   let activeFilter = 'all';
+  let expanded = false;
 
   function applyFilter(filter: string) {
     activeFilter = filter;
-    let visible = 0;
+    let matches = 0;
     projectCards.forEach(card => {
       const tags = card.dataset.filterTags ?? '';
-      const show = filter === 'all' || tags.split(' ').includes(filter);
+      const match = filter === 'all' || tags.split(' ').includes(filter);
+      if (match) matches++;
+      const show = match && (expanded || matches <= initialVisible);
       card.classList.toggle('hidden-card', !show);
-      if (show) visible++;
     });
-    noResults.classList.toggle('hidden', visible > 0);
+    noResults.classList.toggle('hidden', matches > 0);
+    const hiddenCount = matches - initialVisible;
+    showMoreBtn.classList.toggle('hidden', expanded || hiddenCount <= 0);
+    showMoreBtn.textContent = `Ver más proyectos (${Math.max(hiddenCount, 0)})`;
     filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filter));
   }
 
   filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.filter ?? 'all'));
+    btn.addEventListener('click', () => {
+      expanded = false;
+      applyFilter(btn.dataset.filter ?? 'all');
+    });
+  });
+  showMoreBtn.addEventListener('click', () => {
+    expanded = true;
+    applyFilter(activeFilter);
   });
 
   applyFilter('all');
@@ -230,8 +276,12 @@ const projectsJson = JSON.stringify(
   function openProjModal(index: number) {
     const p = projects[index];
     if (!p) return;
-    modalImg.src = p.image;
+    modalImg.classList.toggle('hidden', !p.image);
+    if (p.image) modalImg.src = p.image;
     modalImg.alt = p.title;
+    const modalAward = document.getElementById('proj-modal-award')!;
+    modalAward.classList.toggle('hidden', !p.award);
+    modalAward.innerHTML = p.award ? `<i class="iconoir-trophy"></i> ${p.award}` : '';
     modalTitle.textContent = p.title;
     modalDesc.textContent = p.fullDesc;
     modalTags.innerHTML = p.tags

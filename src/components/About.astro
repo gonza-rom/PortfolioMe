@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import fotocvSrc from '../assets/fotocv.jpg';
+import fotoPerfil from '../assets/foto-perfil.jpg';
 import Icon from './Icon.astro';
 
 const qualities = [
@@ -59,20 +59,20 @@ const qualities = [
       <!-- Photo -->
       <div class="reveal flex-shrink-0">
         <div class="relative">
-          <div class="w-52 h-52 md:w-64 md:h-64 rounded-3xl overflow-hidden
+          <div class="w-52 h-52 md:w-64 md:h-64 rounded-full overflow-hidden bg-white
                       border-4 border-accent/30 shadow-2xl shadow-accent/20">
             <Image
-              src={fotocvSrc}
+              src={fotoPerfil}
               alt="Gonzalo Romero"
               width={512}
               height={512}
               format="webp"
               quality={85}
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover scale-[1.04]"
             />
           </div>
           <!-- Decorative dot -->
-          <div class="absolute -bottom-3 -right-3 w-8 h-8 rounded-full bg-accent shadow-lg shadow-accent/40"></div>
+          <div class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-accent shadow-lg shadow-accent/40"></div>
         </div>
       </div>
 

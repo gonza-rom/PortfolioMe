@@ -3,5 +3,5 @@ import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
   integrations: [tailwind()],
-  site: 'https://gonzaloromero.dev',
+  site: 'https://gonzalo-romero.vercel.app',
 });

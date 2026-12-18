@@ -27,7 +27,7 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/img/fotocv.jpg" />
+    <meta property="og:image" content={new URL('/img/foto-perfil.jpg', Astro.site).href} />
 
     <!-- Prevent flash of wrong theme -->
     <script is:inline>

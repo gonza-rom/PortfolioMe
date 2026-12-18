@@ -61,15 +61,4 @@ export const education: EducationItem[] = [
       { name: 'Ver CV', url: '/CV.pdf' },
     ],
   },
-  {
-    year: '2025',
-    institution: 'NODO + Universidad Nacional de Catamarca',
-    title: 'Post-Diplomatura en Desarrollo Web Avanzado',
-    status: 'Completado',
-    chips: ['Next.js', 'Prisma ORM', 'Supabase', 'TypeScript', 'PostgreSQL'],
-    modalTitle: 'Post-Diplomatura Universitaria',
-    modalDesc:
-      'Post-diplomatura universitaria orientada al desarrollo web avanzado con tecnologías modernas. Profundización en Next.js (App Router), Prisma ORM para modelado de datos con TypeScript, y Supabase como plataforma BaaS.',
-    modules: [],
-  },
 ];

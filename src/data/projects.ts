@@ -140,15 +140,16 @@ export const projects: Project[] = [
     demo: 'https://www.hoky.com.ar/',
   },
   {
-    title: 'Tokyo Deco',
-    shortDesc: 'E-commerce de artesanías y textiles con estética japonesa.',
+    title: 'Santi Beni · Motoviajero',
+    shortDesc: 'Sitio del viaje de Ushuaia a Alaska en moto, con recorrido en mapa y videos.',
     fullDesc:
-      'E-commerce de decoración, artesanías y textiles en Catamarca. Catálogo de productos, carrito, checkout y pedidos por WhatsApp, conectado a su sistema de punto de venta.',
-    image: '/img/proyectos/tokyo-deco.webp',
-    tags: ['Next.js', 'React', 'Supabase', 'Tailwind'],
-    filterTags: ['next', 'react', 'tailwind', 'supabase'],
+      'Sitio para Santi Beni, motoviajero que une Ushuaia con Alaska en una Honda Wave 110cc. Historia, recorrido en mapa interactivo, diario de viaje, galería, sección de aportes y contacto. Los videos se toman del canal de YouTube y el estado "Ahora mismo" de una planilla, y se actualizan solos con ISR de Next.js. Si YouTube o la planilla fallan, el sitio muestra los datos fijos. SEO con sitemap y robots.',
+    image: '/img/proyectos/santi-beni.webp',
+    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Leaflet'],
+    filterTags: ['next', 'react', 'typescript', 'tailwind'],
     status: 'Completado',
-    demo: 'https://tokyo-deco.devhub.com.ar/',
+    github: `${GH}/Santi-Beni`,
+    demo: 'https://www.santibeni.com.ar/',
   },
   {
     title: 'ARD Suplementos',
@@ -255,16 +256,15 @@ export const projects: Project[] = [
   },
   // ─── Webs institucionales y landings ──────────────────────────
   {
-    title: 'Santi Beni · Motoviajero',
-    shortDesc: 'Sitio del viaje de Ushuaia a Alaska en moto, con recorrido en mapa y videos.',
+    title: 'Tokyo Deco',
+    shortDesc: 'E-commerce de artesanías y textiles con estética japonesa.',
     fullDesc:
-      'Sitio para Santi Beni, motoviajero que une Ushuaia con Alaska en una Honda Wave 110cc. Historia, recorrido en mapa interactivo, diario de viaje, galería, sección de aportes y contacto. Los videos se toman del canal de YouTube y el estado "Ahora mismo" de una planilla, y se actualizan solos con ISR de Next.js. Si YouTube o la planilla fallan, el sitio muestra los datos fijos. SEO con sitemap y robots.',
-    image: '/img/proyectos/santi-beni.webp',
-    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Leaflet'],
-    filterTags: ['next', 'react', 'typescript', 'tailwind'],
+      'E-commerce de decoración, artesanías y textiles en Catamarca. Catálogo de productos, carrito, checkout y pedidos por WhatsApp, conectado a su sistema de punto de venta.',
+    image: '/img/proyectos/tokyo-deco.webp',
+    tags: ['Next.js', 'React', 'Supabase', 'Tailwind'],
+    filterTags: ['next', 'react', 'tailwind', 'supabase'],
     status: 'Completado',
-    github: `${GH}/Santi-Beni`,
-    demo: 'https://www.santibeni.com.ar/',
+    demo: 'https://tokyo-deco.devhub.com.ar/',
   },
   {
     title: 'Vista Montaña Hospedaje',
